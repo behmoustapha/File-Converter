@@ -1,5 +1,6 @@
 import ffmpeg
 import sys
+from pathlib import Path
 from PyQt6.QtCore import pyqtSlot
 from PyQt6.QtWidgets import QApplication, QWidget, QPushButton, QLabel, QVBoxLayout, QLineEdit, QFileDialog
 
@@ -25,10 +26,13 @@ class appl(QWidget):
             print(self.name)
 
 
+    @pyqtSlot()
     def convert(self):
+        self.out = QFileDialog.getExistingDirectory(self)
+        print(self.out)
         (
             ffmpeg.input(f"{self.fname}")
-            .output(f"{self.name}.mp3")
+            .output(f"{self.out}/{self.name}.mp3")
             .run()
         )
 
